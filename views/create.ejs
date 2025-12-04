@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <link href="/styles/main.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="button-row">
+                <div class="red button"></div>
+                <div class="yellow button"></div>
+                <div class="green button"></div>
+            </div>
+            
+            <div class="menu-column">
+                <p class="inter my-blog">My Blog</p>
+                <a href ="/create" class="create-post active">
+                    <% if (locals.edit) {  %>
+                        <% if (locals.edit.isEdit > 0) { %>
+                            Edit Post
+                        <% } else { %>
+                            Create Post
+                        <% } %>
+                    <% } else { %>
+                        Create Post
+                    <% } %>
+                </a>
+                <a href ="/" class="view-post">View Posts</a>
+            </div>
+        </div>
+        <section>
+            <div class="content-container">
+                <form class="main" action="/submit" method="post" >
+                    <p id="time" class="inter"><%=date%> at <%=time%></p>
+                    <% if (locals.edit) { %>
+                        <% if (locals.edit.isEdit > 0) { %>
+                            <input type="hidden" name="editPostCount" value=<%= locals.edit.postCount %>>
+                            <% } %>
+                        <% } %>
+                    <input name ="entry-title"class="title-input" type="text" placeholder="Your Title Here..." maxlength="80" required oninvalid="setCustomValidity('Please write a header!')" oninput="setCustomValidity('')" autocomplete="off" <% if (locals.edit) { %> value="<%=locals.edit['entry-title']%>"<%}%>>
+                    <textarea name="entry-content" class="content-input" placeholder="What's on your mind?"><% if (locals.edit) { %><%=locals.edit['entry-content']%><%}%></textarea>
+                    <div class="button-row" id="end">
+                        <button class="submit" type="submit">Save</button>
+                        <a href="/" class="cancel">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
